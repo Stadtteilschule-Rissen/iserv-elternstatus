@@ -1,0 +1,4 @@
+# iserv-elternstatus: start only after 80auth_clients has written the OAuth credentials
+Test "elternstatus: start service"
+  "systemctl is-enabled --quiet iserv-elternstatus && systemctl is-active --quiet iserv-elternstatus"
+  "systemctl enable --now iserv-elternstatus"

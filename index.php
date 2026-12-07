@@ -5,8 +5,15 @@ if (str_starts_with((string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/
 require __DIR__ . '/lib.php';
 // systemd LoadCredential copies the root-only /etc/eltern/config.php here.
 $cfg = require (getenv('ELTERN_CONFIG') ?: getenv('CREDENTIALS_DIRECTORY') . '/config');
+// Debian package: IServ's chkoauthclients writes the client credentials, systemd passes them in as "oauth".
+$oauthFile = getenv('CREDENTIALS_DIRECTORY') . '/oauth';
+if (is_file($oauthFile)) {
+    $oauth = require $oauthFile;
+    $cfg += ['client_id' => $oauth['clientId'], 'client_secret' => $oauth['clientSecret']];
+}
 
 define('ISERV', rtrim($cfg['iserv_url'], '/'));
+define('BASE', rtrim((string)parse_url($cfg['base_url'], PHP_URL_PATH), '/')); // '' (own vhost) or e.g. '/elternstatus'
 // Role lists go to Postgres as a JSON array (PDO has no array binding).
 $allowedRoles = json_encode($cfg['allowed_roles']);
 $studentRoles = json_encode($cfg['student_roles']);
@@ -22,18 +29,21 @@ header('Referrer-Policy: no-referrer');
 header('Cache-Control: no-store');
 
 session_name('ELTERNSESS');
-session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
+session_set_cookie_params(['lifetime' => 0, 'path' => BASE . '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
 session_start();
 
-$path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$path = (string)parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+if (BASE !== '' && str_starts_with($path, BASE)) $path = substr($path, strlen(BASE)) ?: '/';
 $redirectUri = $cfg['base_url'] . '/callback';
 
 function db(array $cfg): PDO
 {
     static $pdo;
+    $pw = $cfg['db_password'] ?? null; // none = Debian package: peer auth over the socket as system user elternstatus
     return $pdo ??= new PDO(
-        "pgsql:host=127.0.0.1;dbname=iserv;options='-c default_transaction_read_only=on -c statement_timeout=10000'",
-        'iserv_readonly', $cfg['db_password'],
+        'pgsql:host=' . ($pw === null ? '/run/postgresql' : '127.0.0.1')
+            . ";dbname=iserv;options='-c default_transaction_read_only=on -c statement_timeout=10000'",
+        $cfg['db_user'] ?? 'iserv_readonly', $pw,
         [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION, PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC]
     );
 }
@@ -90,7 +100,7 @@ if ($path === '/callback') {
 
     session_regenerate_id(true);
     $_SESSION['uid'] = (int)$uid;
-    header('Location: /');
+    header('Location: ' . BASE . '/');
     exit;
 }
 
@@ -127,7 +137,7 @@ $pick = static fn($v) => in_array((int)$v, $ids, true) ? (int)$v : null;
 $gid = $pick($_GET['c'] ?? null)
     ?? $pick($_COOKIE['eltern_class'] ?? null)
     ?? (int)(array_values(array_filter($classes, fn($c) => $c['mine']))[0]['id'] ?? $ids[0]);
-setcookie('eltern_class', (string)$gid, ['expires' => time() + 180 * 86400, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
+setcookie('eltern_class', (string)$gid, ['expires' => time() + 180 * 86400, 'path' => BASE . '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
 
 $st = db($cfg)->prepare("select s.id as sid, s.lastname || ', ' || s.firstname as student,
         p.id as pid, p.firstname || ' ' || p.lastname as parent, p.last_login,
@@ -176,8 +186,8 @@ $h = static fn($v) => htmlspecialchars((string)$v);
 <meta name="color-scheme" content="light dark">
 <title>Elternaccounts</title>
 <style>
-  @font-face { font-family: "Source Sans Pro"; font-weight: 400; src: url(/fonts/SourceSansPro-Regular.woff2) format("woff2"); }
-  @font-face { font-family: "Source Sans Pro"; font-weight: 600 700; src: url(/fonts/SourceSansPro-Semibold.woff2) format("woff2"); }
+  @font-face { font-family: "Source Sans Pro"; font-weight: 400; src: url(<?= BASE ?>/fonts/SourceSansPro-Regular.woff2) format("woff2"); }
+  @font-face { font-family: "Source Sans Pro"; font-weight: 600 700; src: url(<?= BASE ?>/fonts/SourceSansPro-Semibold.woff2) format("woff2"); }
   :root {
     --bg: #f2f2f2; --content: #fff; --text: #1a1a1a; --muted: #666; --border: #e6e6e6;
     --brand: #0062b3; --success: #4abf40; --warning: #ffc219; --danger: #d92638; --track: #d9d9d9;

@@ -1,0 +1,18 @@
+Source: iserv-elternstatus
+Section: web
+Priority: optional
+Maintainer: Stadtteilschule Rissen <noreply@campus-rissen.de>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Rules-Requires-Root: no
+Homepage: https://github.com/Stadtteilschule-Rissen/iserv-elternstatus
+
+Package: iserv-elternstatus
+Architecture: all
+Depends: ${misc:Depends}, adduser, iserv-portal, php-cli, php-curl, php-pgsql
+# Both tags make the package show up under Verwaltung > Pakete (IServ PackageRepository filter).
+XB-Tag: suite::iserv:portal, role::plugin, implemented-in::php
+Description: IServ: Registrierungsstatus der Elternkonten für Lehrkräfte
+ Zeigt Lehrkräften unter https://<iserv>/elternstatus/, welche Eltern ihrer
+ Klasse ihr IServ-Elternkonto schon registriert haben. Anmeldung per
+ IServ-OAuth, nur lesender Datenbankzugriff auf die benötigten Spalten.
