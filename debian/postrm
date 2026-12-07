@@ -1,0 +1,17 @@
+#!/bin/sh
+set -e
+
+case "$1" in
+    remove|purge)
+        # iservchk (run by the package manager afterwards) then drops the OAuth client.
+        rm -f /var/lib/iserv/auth/clients/elternstatus.json
+        ;;
+esac
+
+if [ "$1" = purge ]; then
+    rm -rf /etc/elternstatus
+    rm -f /var/lib/iserv/auth/credentials/elternstatus.json /var/lib/iserv/auth/credentials/elternstatus.php
+    deluser --system --quiet elternstatus || true
+fi
+
+#DEBHELPER#

@@ -1,0 +1,13 @@
+
+# iserv-elternstatus (^~ so IServ's regex locations for fonts/assets don't take over)
+location = /elternstatus {
+    return 301 /elternstatus/;
+}
+location ^~ /elternstatus/fonts/ {
+    alias /usr/share/iserv/css/assets/fonts/;
+}
+location ^~ /elternstatus/ {
+    proxy_pass http://127.0.0.1:8711;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto https;
+}

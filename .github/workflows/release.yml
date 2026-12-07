@@ -1,0 +1,55 @@
+# Builds the .deb on a version tag and publishes a signed apt repository on GitHub Pages.
+# Needs: repo secret APT_SIGNING_KEY (armored private key, no passphrase), Pages source = GitHub Actions.
+# shortcut: the repo holds only the latest .deb (no history/rollback); switch to aptly/reprepro with
+# persisted state once older versions must stay installable.
+name: release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: debian:bookworm
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build package
+        run: |
+          apt-get update -q
+          apt-get install -qy --no-install-recommends build-essential debhelper apt-utils gnupg
+          chmod +x debian/rules
+          dpkg-buildpackage -us -uc -b
+          dpkg-deb -f ../iserv-elternstatus_*_all.deb Tag | grep -q 'role::plugin'
+      - name: Build signed apt repository
+        env:
+          APT_SIGNING_KEY: ${{ secrets.APT_SIGNING_KEY }}
+        run: |
+          mkdir -p repo/pool/main repo/dists/stable/main/binary-all repo/dists/stable/main/binary-amd64
+          cp ../iserv-elternstatus_*_all.deb repo/pool/main/
+          cd repo
+          apt-ftparchive packages pool > dists/stable/main/binary-all/Packages
+          cp dists/stable/main/binary-all/Packages dists/stable/main/binary-amd64/Packages
+          gzip -k9 dists/stable/main/binary-*/Packages
+          apt-ftparchive -o APT::FTPArchive::Release::Suite=stable -o APT::FTPArchive::Release::Codename=stable \
+            -o APT::FTPArchive::Release::Architectures="all amd64" -o APT::FTPArchive::Release::Components=main \
+            release dists/stable > dists/stable/Release
+          echo "$APT_SIGNING_KEY" | gpg --batch --import
+          gpg --batch --yes --clearsign -o dists/stable/InRelease dists/stable/Release
+          gpg --batch --yes -abs -o dists/stable/Release.gpg dists/stable/Release
+          gpg --armor --export > key.asc
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: repo
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/deploy-pages@v4

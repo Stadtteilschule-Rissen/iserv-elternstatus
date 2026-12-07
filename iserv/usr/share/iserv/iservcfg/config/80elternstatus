@@ -1,0 +1,24 @@
+ElternstatusClassRegex:
+name		Klassengruppen
+description	PostgreSQL-Regex auf den Gruppennamen: welche Gruppen Klassen sind, z. B. ^[0-9]+[a-z]$ oder ^(st|gy)-[0-9]+[a-z]$
+group		Modul: Elternstatus
+type		string
+default		^[0-9]+[a-z]$
+ElternstatusClassGroups:
+name		Gruppierung im Auswahlfeld
+description	Optional: Klassen nach Präfix gruppieren, je Eintrag Präfix=Bezeichnung, z. B. st-=Stadtteilschule. Leer = eine Liste.
+group		Modul: Elternstatus
+type		array
+default		()
+ElternstatusStudentRoles:
+name		Rollen der Schüler:innen
+description	Rollen, deren Mitglieder als Kinder einer Klasse gezählt werden.
+group		Modul: Elternstatus
+type		array
+default		("Student")
+ElternstatusAllowedRoles:
+name		Berechtigte Rollen
+description	Wer die Seite sehen darf.
+group		Modul: Elternstatus
+type		array
+default		("Teacher" "School Management" "Administrator")

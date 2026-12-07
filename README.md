@@ -24,7 +24,26 @@ Der Registrierungscode selbst wird **nie** angezeigt: ein offener Code ist ein g
 
 Getestet mit IServ (Debian 12, PHP 8.5, PostgreSQL 15), Stand Dezember 2026.
 
-## Installation
+## Installation als Paket (Verwaltung > Pakete)
+
+Einmalig als root die Paketquelle eintragen:
+
+    curl -fsSL https://apt.campus-rissen.de/key.asc | gpg --dearmor -o /usr/share/keyrings/campus-rissen.gpg
+    echo "deb [signed-by=/usr/share/keyrings/campus-rissen.gpg] https://apt.campus-rissen.de stable main" \
+      > /etc/apt/sources.list.d/campus-rissen.list
+    apt-get update
+
+Danach erscheint **Elternstatus** in der IServ-Paketverwaltung und lässt sich dort installieren.
+Das anschließende iservchk legt alles an: DB-Rolle `elternstatus` (nur die benötigten Spalten,
+Anmeldung per Peer ohne Passwort), OAuth-Client, nginx-Location `https://<iserv>/elternstatus/` und
+den Dienst `iserv-elternstatus`. Einstellungen: Verwaltung > Einstellungen > Modul: Elternstatus,
+danach `iservchk`. Den Navigationseintrag (Schritt 4 unten) legt ihr weiterhin selbst an,
+mit der URL `https://<iserv>/elternstatus/`.
+
+Pakete bauen: Tag `v*` pushen, `.github/workflows/release.yml` baut und veröffentlicht die Quelle
+(Secret `APT_SIGNING_KEY`, GitHub Pages auf „GitHub Actions“).
+
+## Manuelle Installation
 
 ### 1. Lesende Datenbankrolle
 
