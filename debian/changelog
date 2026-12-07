@@ -1,3 +1,10 @@
+iserv-elternstatus (1.1.0) stable; urgency=medium
+
+  * Veröffentlichung über die Paketquelle apt.campus-rissen.de
+    (Stadtteilschule-Rissen/apt).
+
+ -- Stadtteilschule Rissen <noreply@campus-rissen.de>  Mon, 07 Dec 2026 19:00:00 +0100
+
 iserv-elternstatus (1.0.0) stable; urgency=medium
 
   * Erstes Debian-Paket: Installation über Verwaltung > Pakete.
