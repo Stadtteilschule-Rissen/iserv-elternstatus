@@ -1,3 +1,10 @@
+iserv-elternstatus (1.2.0) stable; urgency=medium
+
+  * Legt bei der Installation einmalig den Navigationseintrag „Elternaccounts“
+    an (nur Admins sichtbar), entfernt ihn beim Deinstallieren.
+
+ -- Stadtteilschule Rissen <noreply@campus-rissen.de>  Mon, 07 Dec 2026 20:00:00 +0100
+
 iserv-elternstatus (1.1.1) stable; urgency=medium
 
   * Fehlende iconf-Vorlage für /etc/elternstatus/config.php ergänzt

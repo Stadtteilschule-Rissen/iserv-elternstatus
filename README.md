@@ -36,9 +36,10 @@ Einmalig als root die Paketquelle eintragen:
 Danach erscheint **Elternstatus** in der IServ-Paketverwaltung und lässt sich dort installieren.
 Das anschließende iservchk legt alles an: DB-Rolle `elternstatus` (nur die benötigten Spalten,
 Anmeldung per Peer ohne Passwort), OAuth-Client, nginx-Location `https://<iserv>/elternstatus/` und
-den Dienst `iserv-elternstatus`. Einstellungen: Verwaltung > Einstellungen > Modul: Elternstatus,
-danach `iservchk`. Den Navigationseintrag (Schritt 4 unten) legt ihr weiterhin selbst an,
-mit der URL `https://<iserv>/elternstatus/`.
+den Dienst `iserv-elternstatus` sowie einmalig den Navigationseintrag „Elternaccounts“ (eingebettet,
+zunächst nur für Admins sichtbar: unter Verwaltung > Navigation für die Lehrkräfte freigeben; Änderungen
+und Löschen bleiben erhalten). Einstellungen: Verwaltung > Einstellungen > Modul: Elternstatus,
+danach `iservchk`.
 
 Neue Version: in `debian/changelog` eintragen, Tag `v<Version>` pushen. `.github/workflows/release.yml`
 baut die `.deb` und hängt sie an das Release; [Stadtteilschule-Rissen/apt](https://github.com/Stadtteilschule-Rissen/apt)
