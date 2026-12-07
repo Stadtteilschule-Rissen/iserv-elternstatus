@@ -40,8 +40,9 @@ den Dienst `iserv-elternstatus`. Einstellungen: Verwaltung > Einstellungen > Mod
 danach `iservchk`. Den Navigationseintrag (Schritt 4 unten) legt ihr weiterhin selbst an,
 mit der URL `https://<iserv>/elternstatus/`.
 
-Pakete bauen: Tag `v*` pushen, `.github/workflows/release.yml` baut und veröffentlicht die Quelle
-(Secret `APT_SIGNING_KEY`, GitHub Pages auf „GitHub Actions“).
+Neue Version: in `debian/changelog` eintragen, Tag `v<Version>` pushen. `.github/workflows/release.yml`
+baut die `.deb` und hängt sie an das Release; [Stadtteilschule-Rissen/apt](https://github.com/Stadtteilschule-Rissen/apt)
+veröffentlicht sie innerhalb einer Stunde in der Paketquelle.
 
 ## Manuelle Installation
 
