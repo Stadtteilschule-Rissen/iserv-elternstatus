@@ -174,7 +174,7 @@ $h = static fn($v) => htmlspecialchars((string)$v);
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Elternregistrierung</title>
+<title>Elternaccounts</title>
 <style>
   @font-face { font-family: "Source Sans Pro"; font-weight: 400; src: url(/fonts/SourceSansPro-Regular.woff2) format("woff2"); }
   @font-face { font-family: "Source Sans Pro"; font-weight: 600 700; src: url(/fonts/SourceSansPro-Semibold.woff2) format("woff2"); }
@@ -215,7 +215,7 @@ $h = static fn($v) => htmlspecialchars((string)$v);
 <body>
 <div class="panel">
   <div class="panel-heading">
-    <h1 class="panel-title">Elternregistrierung</h1>
+    <h1 class="panel-title">Elternaccounts</h1>
     <form method="get">
       <label for="c">Klasse</label>
       <select class="form-control" id="c" name="c" onchange="this.form.submit()">
