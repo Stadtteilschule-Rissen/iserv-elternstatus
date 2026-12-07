@@ -22,6 +22,8 @@ jobs:
           chmod +x debian/rules
           dpkg-buildpackage -us -uc -b
           dpkg-deb -f ../iserv-elternstatus_*_all.deb Tag | grep -q 'role::plugin'
+          # guard: 1.1.0 shipped without this template because .gitignore matched it
+          dpkg-deb -c ../iserv-elternstatus_*_all.deb | grep -q 'iconf/etc/elternstatus/config.php/40config.pl'
           mkdir out && mv ../iserv-elternstatus_*_all.deb out/
       - uses: actions/upload-artifact@v4
         with:
