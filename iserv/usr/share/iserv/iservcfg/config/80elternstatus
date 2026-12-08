@@ -22,3 +22,9 @@ description	Wer die Seite sehen darf.
 group		Modul: Elternstatus
 type		array
 default		("Teacher" "School Management" "Administrator")
+ElternstatusMenuGroups:
+name		Navigationseintrag sichtbar für
+description	Gruppen, die den Navigationseintrag „Elternaccounts“ sehen (Gruppenkonto oder Name, z. B. st-kollegium). Leer = Sichtbarkeit unter Verwaltung > Navigation pflegen. Sonst übernimmt iservchk diese Liste bei jedem Lauf und überschreibt Änderungen in der Navigation.
+group		Modul: Elternstatus
+type		array
+default		()

@@ -37,8 +37,10 @@ Danach erscheint **Elternstatus** in der IServ-Paketverwaltung und lässt sich d
 Das anschließende iservchk legt alles an: DB-Rolle `elternstatus` (nur die benötigten Spalten,
 Anmeldung per Peer ohne Passwort), OAuth-Client, nginx-Location `https://<iserv>/elternstatus/` und
 den Dienst `iserv-elternstatus` sowie einmalig den Navigationseintrag „Elternaccounts“ (eingebettet,
-zunächst nur für Admins sichtbar: unter Verwaltung > Navigation für die Lehrkräfte freigeben; Änderungen
-und Löschen bleiben erhalten). Einstellungen: Verwaltung > Einstellungen > Modul: Elternstatus,
+zunächst nur für Admins sichtbar). Freigeben entweder unter Verwaltung > Navigation oder über die
+Einstellung „Navigationseintrag sichtbar für“ (Gruppenkonto oder Name, z. B. `st-kollegium`): ist sie
+gesetzt, überträgt iservchk die Liste bei jedem Lauf und überschreibt Änderungen in der Navigation.
+Passt kein Name auf eine Gruppe, bleibt die Sichtbarkeit unverändert. Einstellungen: Verwaltung > Einstellungen > Modul: Elternstatus,
 danach `iservchk`.
 
 Neue Version: in `debian/changelog` eintragen, Tag `v<Version>` pushen. `.github/workflows/release.yml`

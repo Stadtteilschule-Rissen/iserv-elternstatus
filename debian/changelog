@@ -1,3 +1,11 @@
+iserv-elternstatus (1.3.0) stable; urgency=medium
+
+  * Neue Einstellung „Navigationseintrag sichtbar für“: Gruppen werden bei
+    jedem iservchk auf den Navigationseintrag übertragen. Leer = Sichtbarkeit
+    wie bisher unter Verwaltung > Navigation pflegen.
+
+ -- Stadtteilschule Rissen <noreply@campus-rissen.de>  Mon, 07 Dec 2026 20:30:00 +0100
+
 iserv-elternstatus (1.2.0) stable; urgency=medium
 
   * Legt bei der Installation einmalig den Navigationseintrag „Elternaccounts“
