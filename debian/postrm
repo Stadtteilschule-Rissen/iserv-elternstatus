@@ -7,7 +7,7 @@ case "$1" in
         rm -f /var/lib/iserv/auth/clients/elternstatus.json
         # Menu entry would point to a dead page; drop it and the marker so a reinstall recreates it.
         runuser -u postgres -- psql -q -d iserv -c \
-            "DELETE FROM config_ui_menu_item WHERE uri LIKE '%/elternstatus/%'" >/dev/null 2>&1 || true
+            "DELETE FROM config_ui_menu_item WHERE uri ~ '^https?://[^/]+/elternstatus/'" >/dev/null 2>&1 || true
         sed -i '/^95elternstatus_menu$/d' /var/lib/iserv/config/update.log 2>/dev/null || true
         ;;
 esac

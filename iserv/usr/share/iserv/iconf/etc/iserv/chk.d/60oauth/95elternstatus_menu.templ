@@ -7,7 +7,7 @@ Test "elternstatus: create menu entry"
       WITH item AS (
         INSERT INTO config_ui_menu_item (name, icon, icon_set, icon_color, uri, target, active)
         SELECT 'Elternaccounts', 'family-pants', 'fa', 'e6bf25', 'https://$Servername/elternstatus/', 'iframe', true
-        WHERE NOT EXISTS (SELECT 1 FROM config_ui_menu_item WHERE uri LIKE '%/elternstatus/%')
+        WHERE NOT EXISTS (SELECT 1 FROM config_ui_menu_item WHERE uri ~ '^https?://[^/]+/elternstatus/')
         RETURNING id
       )
       INSERT INTO config_ui_menu_item_group (item_id, group_id)
